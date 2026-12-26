@@ -1,0 +1,40 @@
+{
+  "Maruti Suzuki": {
+    "COGS_Mn": 1099345.0,
+    "APT": 6.31,
+    "ART": 23.23,
+    "INVT": 21.46,
+    "PPET": 6.43,
+    "Weeks_Payable": 8.24,
+    "Weeks_Inventory": 2.42,
+    "Weeks_Receivable": 2.24,
+    "C2C_Weeks": -3.58,
+    "Avg_Equity_Mn": 890143.5,
+    "Avg_Assets_Mn": 1179525.0,
+    "ETR_pct": 27.25,
+    "ROE_pct": 15.68,
+    "ROA_pct": 11.95,
+    "NPM_pct": 9.19,
+    "TAT": 1.29,
+    "Eq_Mult": 1.33
+  },
+  "Hyundai India": {
+    "COGS_Mn": 502838.88,
+    "APT": 7.21,
+    "ART": 30.18,
+    "INVT": 14.77,
+    "PPET": 10.91,
+    "Weeks_Payable": 7.21,
+    "Weeks_Inventory": 3.52,
+    "Weeks_Receivable": 1.72,
+    "C2C_Weeks": -1.97,
+    "Avg_Equity_Mn": 130258.27,
+    "Avg_Assets_Mn": 275126.34,
+    "ETR_pct": 25.69,
+    "ROE_pct": 42.16,
+    "ROA_pct": 20.31,
+    "NPM_pct": 8.12,
+    "TAT": 2.46,
+    "Eq_Mult": 2.11
+  }
+}
