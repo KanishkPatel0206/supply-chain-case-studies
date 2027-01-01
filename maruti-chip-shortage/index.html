@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maruti chip shortage simulator</title>
+<meta name="description" content="Stock up on spare chips and see how many of Maruti Suzuki's 4,68,000 lost cars would have been built.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#e3eae5;--board:#0f4738;--trace:#2a6a57;--ink:#13281f;--soft:#465a50;--tin:#cfe4da;--gold:#f3b93a;--copper:#ff9f80;--teal:#6fd0ef;--line:#b4c4bb;--act:#0b6b52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,"Segoe UI",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);max-width:19ch}h2{font-size:30px}
+p{max-width:68ch;margin:0}a{color:var(--act)}
+header{padding:44px 0 28px}header p{margin-top:14px;font-size:19px}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.ctls{display:grid;grid-template-columns:3fr 2fr;gap:12px 48px}
+.ctl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctl label{font-weight:600}.ctl output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--act)}
+#says{font-size:21px;line-height:1.4;margin:14px 0 16px;max-width:72ch;min-height:2.8em}
+.board{background:var(--board);border-radius:8px;padding:14px 18px 16px}
+svg{display:block;width:100%;height:auto;font-family:Barlow,"Segoe UI",sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-size:15px;color:var(--soft)}
+.key svg{display:inline-block;width:34px;height:20px;margin-right:8px;vertical-align:-5px}
+#read{margin-top:8px;font-size:16px;min-height:3em;font-variant-numeric:tabular-nums}
+section{margin-top:60px}section p{margin-top:14px}
+.note{color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+#rec{margin-top:18px;max-width:none}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;width:100%;max-width:860px}
+th,td{padding:8px 18px 8px 0;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;vertical-align:bottom}
+tr.you td{font-weight:600}
+summary{cursor:pointer;font-weight:500;padding:8px 0}
+ul{padding-left:20px;margin:14px 0 0;max-width:66ch}li+li{margin-top:8px}
+footer{margin:60px 0 48px;color:var(--soft);font-size:16px}
+@media(max-width:760px){.wrap{padding:0 16px}.ctls,.two{grid-template-columns:minmax(0,1fr)}header{padding:28px 0 22px}.board{padding:10px 8px;margin:0 -8px}#says{font-size:18px;min-height:5.6em}}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>How many spare chips would have saved these cars?</h1>
+<p>A chip shortage stopped Maruti Suzuki from building an estimated 4,68,000 cars between August 2021 and June 2023. Move the slider to give the factory spare chips before it starts.</p></header>
+<main>
+<div class="ctls">
+<div class="ctl"><div><label for="weeks">Spare chips in store</label><output id="o_weeks" for="weeks"></output></div><input type="range" id="weeks" min="0" max="13" step="0.5" value="4"></div>
+<div class="ctl"><div><label for="second">Chips from a second, unaffected supplier</label><output id="o_second" for="second"></output></div><input type="range" id="second" min="0" max="60" step="5" value="0"></div>
+</div>
+<p id="says" aria-live="polite"></p>
+<div class="board"><svg id="lines" role="img" aria-label="Cars built, saved and lost in each month. The same numbers are in the table below."></svg></div>
+<div class="key" id="key"></div>
+<p id="read"></p>
+<details><summary>Show the monthly numbers</summary><div class="scroll"><table id="nums"></table></div></details>
+
+<section><h2>Getting the lost cars back</h2>
+<p>The factory can only catch up by building more than normal once chips are easy to get. The line shows cars still missing, if every waiting customer stayed.</p>
+<div class="ctl" style="max-width:520px;margin-top:18px"><div><label for="extra">Extra output from July 2023</label><output id="o_extra" for="extra"></output></div><input type="range" id="extra" min="1" max="20" step="1" value="5"></div>
+<svg id="rec" role="img" aria-label="Cars still missing each month, with and without your defences"></svg>
+<p id="recsays" aria-live="polite"></p></section>
+
+<section><h2>Which defence saves most?</h2>
+<p>Three weeks of spare chips would have covered August and September 2021, the two worst months. Covering all 23 months takes a little over 12 weeks.</p>
+<div class="scroll"><table id="cmp"></table></div>
+<p class="note">Costs are left out. Maruti does not say how many chips it holds or what they cost, so this cannot tell you which defence is cheapest.</p></section>
+
+<section class="two"><div><h2>Where the numbers come from</h2><ul>
+<li>Cars built each month come from Maruti's production filings.</li>
+<li>Cars lost come from Maruti's quarterly estimates. Some were read in news reports, and the January to March 2022 figure is worked out from the yearly total.</li>
+<li>The split inside each quarter is our estimate. It assumes the factory aimed for the same output every month, so a holiday month such as December can look worse than it was.</li>
+<li>As a check, output at the June and July 2021 pace gives 2,23,000 lost cars up to March 2022. Maruti's own estimate is 2,70,000.</li></ul></div>
+<div><h2>What this does not show</h2><ul>
+<li>A car needs many kinds of chip. Spare stock helps only if it holds the kinds that run short.</li>
+<li>It assumes spare chips are used as soon as they are needed, and not refilled during the shortage.</li>
+<li>It assumes the second supplier is not hit. In a worldwide shortage, that is generous.</li>
+<li>Some waiting customers would cancel or buy another car.</li></ul></div></section>
+</main>
+<footer><p>By Kanishk Patel. Sources and code are in the project folder. An independent student project, not connected with Maruti Suzuki.</p></footer>
+</div>
+<script>
+const D={"months": ["2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06"], "made": [113937, 81278, 134779, 145560, 152029, 161383, 169692, 163392, 157392, 164859, 144409, 184890, 159815, 177468, 156067, 152786, 124722, 186044, 159873, 154148, 145096, 180221, 137133], "loss": [41670.5, 74329.5, 39343.66666666666, 28562.666666666657, 22093.666666666657, 24772.666666666657, 16463.666666666657, 22763.666666666657, 15161.333333333343, 7694.333333333343, 28144.333333333343, 834.333333333343, 25909.333333333343, 8256.333333333343, 3791.333333333343, 7072.333333333343, 35136.33333333334, 0.0, 16137.5, 21862.5, 10018.5, 0.0, 17981.5], "week": 38591.22950819672, "normal": 163483.33333333334},$=i=>document.getElementById(i),num=v=>Math.round(v).toLocaleString("en-IN"),r100=v=>num(Math.round(v/100)*100),TOTAL=D.loss.reduce((a,b)=>a+b);
+const name=(m,l="long")=>new Date(m+"-15").toLocaleString("en",{month:l,year:"numeric"});
+function simulate(weeks,second,extra){let stock=weeks*D.week,lost=0;const rows=D.loss.map((l,i)=>{const b=l*second,s=Math.min(stock,l-b);stock-=s;const x=l-b-s;lost+=x;return{m:D.months[i],made:D.made[i],second:b,spare:s,lost:x,left:stock/D.week}});
+  return{rows,lost,saved:TOTAL-lost,first:(rows.find(r=>r.lost>.5)||{}).m,months:lost<.5?0:Math.ceil(lost/(extra*D.normal)-1e-9)}}
+const after=k=>{const d=new Date(2023,5+k,15);return d.toLocaleString("en",{month:"long",year:"numeric"})};
+const long=k=>{const y=Math.floor(k/12),m=k%12;return[y?y+(y==1?" year":" years"):"",m?m+(m==1?" month":" months"):""].filter(Boolean).join(" and ")};
+// side view of a car, 26 x 12
+const body="M1 9V6.6Q1 5.6 2.4 5.3L6 4.6 9 1.6Q9.6 1 10.6 1H16.4Q17.4 1 18.1 1.6L21.4 4.7 24 5.3Q25 5.6 25 6.6V9Z";
+const car=(kind)=>kind=="lost"?`<path d="${body}" fill="none" stroke="var(--copper)" stroke-width="1.7" stroke-dasharray="2.6 1.5"/>`:
+ `<path d="${body}" fill="var(--${{made:"tin",spare:"gold",second:"teal"}[kind]})"/><circle cx="6.5" cy="9.4" r="2.2" fill="var(--board)" stroke="var(--${{made:"tin",spare:"gold",second:"teal"}[kind]})"/><circle cx="19.5" cy="9.4" r="2.2" fill="var(--board)" stroke="var(--${{made:"tin",spare:"gold",second:"teal"}[kind]})"/>`;
+let focus=null,R;
+function draw(){const w=+$("weeks").value,s=$("second").value/100,e=$("extra").value/100;R=simulate(w,s,e);const N=simulate(0,0,e);
+  $("o_weeks").textContent=w+(w==1?" week":" weeks");$("o_second").textContent=$("second").value+"%";$("o_extra").textContent="+"+$("extra").value+"%";
+  const pct=Math.round(R.saved/TOTAL*100);
+  $("says").textContent=R.saved<1?"With no defence, all 4,68,000 cars are lost, starting in August 2021.":R.lost<.5?"That covers the whole shortage. No car is lost.":`${r100(R.saved)} of the 4,68,000 cars get built (${pct}%). `+(R.first=="2021-08"?"The first losses still come in August 2021.":`The first losses come in ${name(R.first)} instead of August 2021.`);
+  const W=Math.max(300,$("lines").parentNode.clientWidth-(innerWidth<=760?16:36)),small=W<620,unit=small?10000:5000,lab=small?56:78,tail=small?0:86,cells=Math.ceil(Math.max(...D.made.map((m,i)=>m+D.loss[i]))/unit),cw=(W-lab-tail)/cells,sc=Math.min(cw*.9/26,small?.62:.95),rh=small?17:Math.max(19,sc*12+8);
+  let h=small?4:24,o=small?"":`<text x="${W}" y="13" text-anchor="end" fill="#fff" font-size="13">Spare weeks left</text>`;
+  R.rows.forEach((r,i)=>{const y=h+i*rh,a=[r.made,r.made+r.second,r.made+r.second+r.spare,r.made+r.second+r.spare+r.lost].map(v=>Math.round(v/unit));
+    if(focus==i)o+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="#fff" opacity=".12"/>`;
+    o+=`<text x="0" y="${y+rh*.72}" fill="#fff" font-size="${small?11.5:13.5}">${name(r.m,"short")}</text><line x1="${lab}" x2="${W-tail}" y1="${y+rh-1.5}" y2="${y+rh-1.5}" stroke="var(--trace)"/>`;
+    for(let c=0;c<a[3];c++)o+=`<g transform="translate(${lab+c*cw} ${y+rh-3-sc*11.6}) scale(${sc})">${car(c<a[0]?"made":c<a[1]?"second":c<a[2]?"spare":"lost")}</g>`;
+    if(!small)o+=`<text x="${W}" y="${y+rh*.72}" text-anchor="end" fill="${r.left>.05?"var(--gold)":"#b7cfc5"}" font-size="13.5" font-weight="600">${r.left>.05?r.left.toFixed(1):"0"}</text>`;
+    o+=`<rect data-i="${i}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`});
+  h+=D.months.length*rh+2;$("lines").setAttribute("viewBox",`0 0 ${W} ${h}`);$("lines").innerHTML=o;
+  $("key").innerHTML=[["made","built"],["spare","saved by spare chips"],["second","saved by the second supplier"],["lost","never built"]].map(([k,t])=>`<span><svg viewBox="-4 -4 34 20"><rect x="-4" y="-4" width="34" height="20" rx="3" fill="var(--board)"/>${car(k)}</svg>${num(unit)} cars ${t}</span>`).join("");
+  $("read").textContent=focus==null?"Point at or tap a month to see its numbers.":(r=>`${name(r.m)}: ${r100(r.made)} built, ${r100(r.spare+r.second)} saved, ${r100(r.lost)} lost, and ${r.left.toFixed(1)} weeks of spare chips left.`)(R.rows[focus]);
+  $("nums").innerHTML="<tr><th>Month</th><th>Built</th><th>Saved by spare chips</th><th>Saved by second supplier</th><th>Lost</th></tr>"+R.rows.map(r=>`<tr><td>${name(r.m)}</td><td>${r100(r.made)}</td><td>${r100(r.spare)}</td><td>${r100(r.second)}</td><td>${r100(r.lost)}</td></tr>`).join("");
+  // recovery
+  const path=q=>{let c=0;const p=[0];q.rows.forEach(r=>p.push(c+=r.lost));while(c>.5){c=Math.max(0,c-e*D.normal);p.push(c)}return p};
+  const A=path(N),B=path(R),X=$("rec").clientWidth||600,H=300,L=small?8:8,span=Math.max(48,A.length-1),px=i=>L+i/span*(X-L-12),py=v=>H-34-v/5e5*(H-60),ln=p=>p.map((v,i)=>(i?"L":"M")+px(i).toFixed(1)+" "+py(v).toFixed(1)).join("");
+  let g="";[0,1e5,2e5,3e5,4e5].forEach(v=>g+=`<line x1="${L}" x2="${X-8}" y1="${py(v)}" y2="${py(v)}" stroke="var(--line)"/>`+(v?`<text x="${X-8}" y="${py(v)-5}" text-anchor="end" font-size="13" fill="var(--soft)">${num(v)}${v==4e5?" cars":""}</text>`:""));
+  const step=span>240?60:span>120?24:12;for(let i=5;i<=span;i+=step)g+=`<text x="${px(i)}" y="${H-12}" font-size="13" text-anchor="middle" fill="var(--soft)">${2022+(i-5)/12}</text><line x1="${px(i)}" x2="${px(i)}" y1="${py(0)}" y2="${py(0)+5}" stroke="var(--soft)"/>`;
+  g+=`<line x1="${px(23)}" x2="${px(23)}" y1="16" y2="${py(0)}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="${px(23)+7}" y="24" font-size="13.5" fill="var(--ink)">Shortage over</text>`;
+  g+=`<path d="${ln(A)}" fill="none" stroke="#84978d" stroke-width="2.5"/><path d="${ln(B)}" fill="none" stroke="var(--act)" stroke-width="3.5"/>`;
+  $("rec").setAttribute("viewBox",`0 0 ${X} ${H}`);$("rec").innerHTML=g;
+  $("recsays").innerHTML=`<svg viewBox="0 0 24 8" style="display:inline-block;width:24px;height:8px;margin-right:8px"><path d="M0 4H24" stroke="#84978d" stroke-width="3"/></svg>With no defence, the last missing car is built in ${after(N.months)}, ${long(N.months)} after the shortage ends.<br><svg viewBox="0 0 24 8" style="display:inline-block;width:24px;height:8px;margin-right:8px"><path d="M0 4H24" stroke="var(--act)" stroke-width="4"/></svg>`+(R.months?`With your defences, it is built in ${after(R.months)}, ${long(R.months)} after.`:"With your defences, there is nothing to catch up.");
+  const C=[["No defence",0,0],["2 weeks of spare chips",2,0],["4 weeks of spare chips",4,0],["8 weeks of spare chips",8,0],["Second supplier for 30%",0,.3],["4 weeks, and a second supplier for 30%",4,.3]].map(c=>[c[0],simulate(c[1],c[2],e)]);C.push(["Your settings above",R]);
+  $("cmp").innerHTML="<tr><th>Defence</th><th>Cars saved</th><th>Cars lost</th><th>First losses</th></tr>"+C.map(([n,q],i)=>`<tr class="${i==6?"you":""}"><td>${n}</td><td>${r100(q.saved)}</td><td>${r100(q.lost)}</td><td>${q.first?name(q.first,"short"):"None"}</td></tr>`).join("")}
+["weeks","second","extra"].forEach(i=>$(i).oninput=draw);
+const f=e=>{const i=e.target.dataset.i;if(i!=null&&+i!==focus){focus=+i;draw()}};$("lines").addEventListener("pointermove",f);$("lines").addEventListener("pointerdown",f);$("lines").addEventListener("pointerleave",e=>{if(e.pointerType=="mouse"){focus=null;draw()}});
+let lw=0;new ResizeObserver(()=>{if(innerWidth!=lw){lw=innerWidth;draw()}}).observe(document.body);draw();
+</script></body></html>

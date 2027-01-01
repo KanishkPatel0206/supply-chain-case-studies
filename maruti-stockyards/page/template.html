@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maruti stockyard map</title>
+<meta name="description" content="Place 1 to 25 regional stockyards for Maruti Suzuki and compare a new plant at Kharkhoda with one in Gujarat.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--page:#e6eaed;--map:#f7f9fa;--ink:#1b2a33;--soft:#4c5b65;--dot:#b3bec5;--line:#bcc7ce;--stone:#f2b61a;--hr:#2457a6;--gj:#b5481f;--ka:#3f7a4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 Overpass,"Segoe UI",sans-serif}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}h1{font-size:clamp(33px,3.9vw,50px)}h2{font-size:28px}
+p{max-width:66ch;margin:0}a{color:var(--hr)}
+:focus-visible{outline:3px solid var(--hr);outline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(330px,5fr) minmax(0,7fr);gap:44px;padding-top:36px;align-items:start}
+.lead{margin-top:14px}
+.ctl{margin-top:24px}.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+label,legend{font-weight:600}output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--hr)}
+fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}legend{padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts label{position:relative;font-weight:400;cursor:pointer}.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opts span{display:block;border:1.5px solid var(--soft);border-radius:4px;padding:9px 14px 7px}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--hr);outline-offset:3px}
+#exp[hidden]{display:none}
+#says{margin-top:22px;font-size:20px;line-height:1.42;min-height:5.7em}
+svg{display:block;width:100%;height:auto;font-family:Overpass,"Segoe UI",sans-serif}
+.map{background:var(--map);border-radius:6px;padding:6px}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:15px;color:var(--soft)}.key svg{display:inline-block;width:24px;height:18px;margin-right:7px;vertical-align:-4px}
+#read{font-size:16px;min-height:1.6em;margin-top:6px}
+section{margin-top:60px}section p{margin-top:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.two>div>svg{margin-top:16px}.note{color:var(--soft);font-size:16px}
+ul{padding-left:20px;margin:14px 0 0;max-width:66ch}li+li{margin-top:8px}
+.scroll{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;font-size:16px;width:100%;max-width:700px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 16px 6px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600;padding:8px 0}footer{margin:60px 0 48px;color:var(--soft);font-size:16px}
+@media(max-width:860px){.wrap{padding:0 16px}.top,.two{grid-template-columns:minmax(0,1fr);gap:26px}.top{padding-top:26px}.map{margin:0 -8px}#says{font-size:18px}}
+</style></head>
+<body><div class="wrap"><main>
+<div class="top"><div>
+<h1>Where should Maruti park its cars?</h1>
+<p class="lead">Cars leave the plants in bulk, wait in a regional stockyard, then go by road to dealers. Choose how many yards to run, and the map moves them to the cheapest towns.</p>
+<div class="ctl"><div class="row"><label for="n">Stockyards</label><output id="o_n" for="n"></output></div><input type="range" id="n" min="1" max="25" value="17"></div>
+<fieldset><legend>New plant for 2,50,000 more cars a year</legend><div class="opts" id="site">
+<label><input type="radio" name="s" value="" checked><span>None</span></label><label><input type="radio" name="s" value="Kharkhoda"><span>Kharkhoda, Haryana</span></label><label><input type="radio" name="s" value="Khoraj"><span>Khoraj, Gujarat</span></label></div></fieldset>
+<div class="ctl" id="exp" hidden><div class="row"><label for="e">Share of the new cars that is exported</label><output id="o_e" for="e"></output></div><input type="range" id="e" min="0" max="1" step="0.25" value="0"></div>
+<p id="says" aria-live="polite"></p></div>
+<div><div class="map"><svg id="map" viewBox="0 0 700 700" role="img" aria-label="Map of India drawn from its towns, with plants, stockyards and the towns each yard serves. Yards are listed in the table below."></svg></div>
+<div class="key" id="key"></div><p id="read"></p></div></div>
+<details><summary>List the stockyards</summary><div class="scroll"><table id="tab"></table></div></details>
+
+<section class="two"><div><h2>The savings fade</h2><p>The first few yards save the most. After about ten, each new one saves little. Yard rent and staff are not included, so the map cannot say which number is best.</p><svg id="curve" role="img" aria-label="Delivery cost by number of stockyards"></svg></div>
+<div><h2>Kharkhoda or Gujarat?</h2><p id="ksays"></p><svg id="duel" role="img" aria-label="Delivery cost with a new plant at each site"></svg></div></section>
+
+<section class="two"><div><h2>How it works</h2><ul>
+<li>Maruti's home sales are shared out by each state's car registrations, then over the eight largest towns in each state.</li>
+<li>Exact optimisation picks the yards from 73 towns and decides which plant fills each yard.</li>
+<li>Road distance is taken as 1.3 times the straight line. Moving a car in bulk to a yard costs 60% of the rate for the last leg. Both are assumptions.</li>
+<li>Costs are scaled so that 17 yards cost ₹4,413 crore, Maruti's real delivery bill for 2024-25. Maruti says its Manesar rail siding serves 17 hubs.</li>
+<li>Exports leave from Mundra port.</li></ul></div>
+<div><h2>What this does not show</h2><ul>
+<li>These are not Maruti's real yards. The map shows where the model would put them.</li>
+<li>It assumes Maruti has the same market share in every state. That is the weakest point.</li>
+<li>Each plant's output is kept at its 2024-25 level, and any plant can make any model.</li>
+<li>The Gujarat site is placed near Sanand, because its exact position was not checked.</li>
+<li>Building cost, land, labour and suppliers also decide where a plant goes. This compares delivery cost only.</li>
+<li>Andaman and Nicobar and Lakshadweep are left out. The map draws towns only, and shows no borders.</li></ul></div></section>
+</main><footer><p>By Kanishk Patel. Data: Maruti Suzuki press releases and Integrated Report 2024-25, the VAHAN dashboard, and <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). An independent student project, not connected with Maruti Suzuki.</p></footer></div>
+<script>
+const D=__DATA__,$=i=>document.getElementById(i),num=v=>Math.round(v).toLocaleString("en-IN"),r100=v=>num(Math.round(v/100)*100);
+const K=Math.cos(23*Math.PI/180),SC=700/29.6,X=lon=>(lon-68.1)*K*SC+14,Y=lat=>(35.6-lat)*SC*.985+22;
+const COL={Haryana:"hr",Kharkhoda:"hr",Gujarat:"gj",Khoraj:"gj",Toyota:"ka"},FROM={Haryana:"Haryana plants",Gujarat:"Gujarat plant",Toyota:"Toyota's plant, Karnataka",Kharkhoda:"new Kharkhoda plant",Khoraj:"new Gujarat plant"};
+const get=(n,s,e)=>D.cases[`${n}|${s}|${s?e:0}`];let focus=null;
+const dots=D.dots.map(([a,b])=>`M${X(b).toFixed(1)} ${Y(a).toFixed(1)}h0`).join("");
+const stone=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 8V-3A7 7 0 0 1 7 -3V8Z" fill="#fff" stroke="var(--ink)" stroke-width="1.6"/><path d="M-7 0V-3A7 7 0 0 1 7 -3V0Z" fill="var(--stone)" stroke="var(--ink)" stroke-width="1.6"/></g>`;
+const plant=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-11 9V-3L-4 2V-3L3 2V-11H9V9Z" fill="var(--${c})" stroke="#fff" stroke-width="1.8"/></g>`;
+$("key").innerHTML=`<span><svg viewBox="-12 -11 24 20">${stone(0,0)}</svg>Stockyard</span><span><svg viewBox="-13 -12 26 22">${plant(0,0,"hr")}</svg>Haryana plants</span><span><svg viewBox="-13 -12 26 22">${plant(0,0,"gj")}</svg>Gujarat plants</span><span><svg viewBox="-13 -12 26 22">${plant(0,0,"ka")}</svg>Toyota's plant, which builds some Maruti cars</span>`;
+function draw(){const n=+$("n").value,s=document.querySelector("[name=s]:checked").value,e=+$("e").value,c=get(n,s,e);$("exp").hidden=!s;$("o_n").textContent=n;$("o_e").textContent=e*100+"%";
+  const extra=s?250000*(1-e):0,sell=c.a.map((_,j)=>D.towns.reduce((q,t,i)=>q+(c.s[i]==j?t[3]:0),0)*(D.domestic+extra));
+  $("says").textContent=`${n==1?"One yard, in "+D.towns[c.a[0]][0]+",":n+" yards"} would cost ₹${num(c.c)} crore a year in delivery, or about ₹${num(c.p)} a car. The last leg to a dealer averages ${c.k} km.`+(s?"":n==17?" This is the number of hubs served by Maruti's Manesar rail siding.":n<17?` That is ₹${num(c.c-get(17,"",0).c)} crore more than with 17 yards.`:` That is ₹${num(get(17,"",0).c-c.c)} crore less than with 17 yards.`);
+  let o=`<path d="${dots}" stroke="var(--dot)" stroke-width="2.6" stroke-linecap="round"/>`;
+  D.towns.forEach((t,i)=>{const y=D.towns[c.a[c.s[i]]],on=focus==null||focus==c.s[i];o+=`<line x1="${X(t[2])}" y1="${Y(t[1])}" x2="${X(y[2])}" y2="${Y(y[1])}" stroke="#5f6e78" stroke-width="1" opacity="${on?.75:.12}"/>`});
+  for(const p in c.f)c.f[p].forEach((v,j)=>{if(v<200)return;const a=D.places[p],y=D.towns[c.a[j]],x1=X(a[1]),y1=Y(a[0]),x2=X(y[2]),y2=Y(y[1]),mx=(x1+x2)/2+(y2-y1)*.12,my=(y1+y2)/2-(x2-x1)*.12;
+    o+=`<path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="var(--${COL[p]})" stroke-width="${Math.max(1.4,Math.sqrt(v)/85)}" opacity="${focus==null||focus==j?.62:.1}" stroke-linecap="round"/>`});
+  ["Haryana","Gujarat","Toyota"].concat(s?[s]:[]).forEach(p=>{const near={Haryana:[-21,-2],Kharkhoda:[-14,-24],Gujarat:[-19,-8],Khoraj:[-12,20],Toyota:[-20,8]}[p];o+=plant(X(D.places[p][1])+near[0],Y(D.places[p][0])+near[1],COL[p])});
+  if(s){const g=D.places[s],left=s=="Khoraj";o+=`<text x="${X(g[1])-(left?28:30)}" y="${Y(g[0])+(left?28:-20)}" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink)" stroke="var(--map)" stroke-width="4" paint-order="stroke">New plant</text>`}
+  c.a.map((a,j)=>[a,j]).sort((p,q)=>D.towns[q[0]][1]-D.towns[p[0]][1]).forEach(([a,j])=>{const t=D.towns[a],big=focus==j||n<=6;o+=stone(X(t[2]),Y(t[1]),focus==j?1.35:1);if(big){const flip=X(t[2])>560;o+=`<text x="${X(t[2])+(flip?-13:13)}" y="${Y(t[1])+5}" text-anchor="${flip?"end":"start"}" font-size="16" font-weight="600" fill="var(--ink)" stroke="var(--map)" stroke-width="5" paint-order="stroke">${t[0]}</text>`}
+    o+=`<circle data-j="${j}" cx="${X(t[2])}" cy="${Y(t[1])}" r="17" fill="transparent"/>`});
+  $("map").innerHTML=o;
+  const src=j=>Object.keys(c.f).filter(p=>c.f[p][j]>=200).sort((a,b)=>c.f[b][j]-c.f[a][j]).map(p=>FROM[p]).join(", ");
+  $("read").textContent=focus==null||focus>=n?"Point at or tap a yard to see the towns it serves.":`${D.towns[c.a[focus]][0]}: ${r100(sell[focus])} cars a year, from the ${src(focus)}.`;
+  $("tab").innerHTML="<tr><th>Stockyard</th><th>Cars a year</th><th>Filled from</th></tr>"+c.a.map((a,j)=>[sell[j],`<tr><td>${D.towns[a][0]}</td><td>${r100(sell[j])}</td><td>${src(j)}</td></tr>`]).sort((a,b)=>b[0]-a[0]).map(q=>q[1]).join("");
+  // cost curve
+  const W=$("curve").clientWidth||520,H=280,x=k=>44+(k-1)/24*(W-64),y=v=>H-36-v/13500*(H-56);let g="";[0,4000,8000,12000].forEach(v=>g+=`<line x1="44" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="38" y="${y(v)+5}" text-anchor="end" font-size="13" fill="var(--soft)">${v?num(v):0}</text>`);
+  [1,5,10,17,25].forEach(k=>g+=`<text x="${x(k)}" y="${H-14}" text-anchor="middle" font-size="13" fill="var(--soft)">${k}</text>`);
+  g+=`<path d="${Array.from({length:25},(_,i)=>(i?"L":"M")+x(i+1)+" "+y(get(i+1,s,e).c)).join("")}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+stone(x(n),y(c.c)-3,1.15)+`<text x="${Math.min(x(n)+(n<3?20:12),W-110)}" y="${y(c.c)+(n<3?14:-18)}" font-size="15" font-weight="600" fill="var(--ink)">₹${num(c.c)} crore</text><text x="44" y="12" font-size="13" fill="var(--soft)">₹ crore a year, by number of yards</text>`;
+  $("curve").setAttribute("viewBox",`0 0 ${W} ${H}`);$("curve").innerHTML=g;
+  // duel
+  const E=[0,.25,.5,.75,1],a=get(n,"Kharkhoda",e).c,b=get(n,"Khoraj",e).c,T=get(n,"",0).c;
+  $("ksays").textContent=`With ${n} yard${n>1?"s":""}${e?` and ${e*100}% of the new cars exported`:" and all the new cars sold in India"}, ${b<a?"Gujarat":"Kharkhoda"} is cheaper by ₹${num(Math.abs(a-b))} crore a year.`+(b<a?" Haryana already builds most of the cars, so more cars from there have to travel to the west and south.":"");
+  const mx=Math.max(...E.flatMap(q=>[get(n,"Kharkhoda",q).c-T,get(n,"Khoraj",q).c-T]),1),rw=W-150;let d=`<text x="0" y="12" font-size="13" fill="var(--soft)">Extra delivery cost of 2,50,000 more cars, ₹ crore a year</text>`;
+  E.forEach((q,i)=>{const yy=28+i*52;d+=`<text x="0" y="${yy+23}" font-size="14" font-weight="${q==e?600:400}" fill="var(--ink)">${q*100}% exported</text>`;[["Kharkhoda","hr"],["Khoraj","gj"]].forEach(([p,col],k)=>{const v=get(n,p,q).c-T;d+=`<rect x="100" y="${yy+k*19}" width="${Math.max(2,v/mx*rw)}" height="17" rx="2" fill="var(--${col})" opacity="${q==e?1:.5}"/><text x="${106+Math.max(2,v/mx*rw)}" y="${yy+13.5+k*19}" font-size="13" fill="var(--ink)">${num(v)}</text>`})});
+  d+=`<rect x="100" y="292" width="14" height="12" fill="var(--hr)"/><text x="120" y="303" font-size="14" fill="var(--ink)">Kharkhoda</text><rect x="210" y="292" width="14" height="12" fill="var(--gj)"/><text x="230" y="303" font-size="14" fill="var(--ink)">Gujarat</text>`;
+  $("duel").setAttribute("viewBox",`0 0 ${W} 310`);$("duel").innerHTML=d}
+$("n").oninput=()=>{focus=null;draw()};$("e").oninput=draw;$("site").onchange=()=>{focus=null;draw()};
+const f=e=>{const j=e.target.dataset.j,v=j==null?(e.type=="pointerdown"||e.pointerType=="mouse"?null:focus):+j;if(v!==focus){focus=v;draw()}};$("map").addEventListener("pointermove",f);$("map").addEventListener("pointerdown",f);
+let lw=0;new ResizeObserver(()=>{if(innerWidth!=lw){lw=innerWidth;draw()}}).observe(document.body);draw();
+</script></body></html>

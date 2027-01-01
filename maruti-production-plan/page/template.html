@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maruti production planner, FY2024-25</title>
+<meta name="description" content="Try five production plans for Maruti Suzuki's 2024-25 and see the stockyard each would have left.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--concrete:#e4e8ea;--slab:#f3f5f6;--ink:#182733;--soft:#4b5b67;--asphalt:#52616d;--line:#b9c3ca;--paint:#1f55a8;--late-yard:#ffb3a1;--car:#d9e6f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,"Segoe UI",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px);max-width:17ch}
+h2{font-size:30px}
+p{max-width:68ch;margin:0}
+a{color:var(--paint)}
+header{padding:44px 0 26px;display:grid;grid-template-columns:auto minmax(280px,440px);gap:20px 48px;align-items:end;justify-content:space-between}
+:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.plans label{position:relative;cursor:pointer}
+.plans input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.plans span{display:block;padding:8px 14px;border:1.5px solid var(--asphalt);border-radius:4px;font-weight:500}
+.plans input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.plans input:focus-visible+span{outline:3px solid var(--paint);outline-offset:3px}
+#says{margin:16px 0 14px;font-size:20px;line-height:1.4;max-width:74ch;min-height:2.8em}
+.yard{background:var(--asphalt);border-radius:6px 6px 0 0;padding:12px 0 0}
+.lower{background:var(--slab);border-radius:0 0 6px 6px;padding:0 0 10px}
+svg{display:block;width:100%;height:auto;font-family:Barlow,"Segoe UI",sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:10px;font-size:15px;color:var(--soft)}
+.key .k{display:inline-block;width:18px;height:24px;margin-right:8px;vertical-align:-7px}
+.key i{display:inline-block;margin-right:8px;vertical-align:-1px}
+#read{font-size:16px;min-height:3em;margin-top:8px;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;margin-top:52px}
+.ctl{margin-top:20px}
+.ctl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctl label{font-weight:500}
+.ctl output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--paint);height:28px;margin:0}
+select,button{font:inherit;color:inherit;background:var(--slab);border:1.5px solid var(--asphalt);border-radius:4px;padding:8px 12px;min-height:44px}
+select{width:100%;margin-top:4px}
+button{cursor:pointer;font-weight:500;margin-top:18px}
+button:hover{background:#fff}
+.bar{margin-top:14px;width:100%;display:block}
+.bar b{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.bar b span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar u{display:block;height:16px;margin-top:4px;background:#93a5b4;border-radius:0 3px 3px 0;min-width:2px;text-decoration:none}
+.bar.on b{font-weight:600}.bar.on u{background:var(--paint)}
+.note{color:var(--soft);font-size:16px;margin-top:12px}
+section{margin-top:64px}
+section p+p{margin-top:12px}
+h2+p,h2+.scroll{margin-top:14px}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;width:100%;max-width:820px}
+th,td{padding:8px 14px 8px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;vertical-align:bottom}
+td.best{font-weight:600;color:var(--paint)}
+details{margin-top:18px}summary{cursor:pointer;font-weight:500;padding:8px 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+ul{padding-left:20px;margin:14px 0 0;max-width:66ch}li+li{margin-top:8px}
+footer{margin:64px 0 48px;color:var(--soft);font-size:16px}
+@media(max-width:820px){.wrap{padding:0 16px}header{grid-template-columns:1fr;padding:28px 0 20px}.two,.facts{grid-template-columns:minmax(0,1fr);gap:44px}#says{font-size:18px;min-height:5.6em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>A year of car-making, planned five ways</h1>
+  <p>In March 2024, Maruti Suzuki had to plan 12 months of production without knowing what would sell. Pick a plan and see the stockyard it would have left.</p>
+</header>
+<main>
+  <fieldset><legend>Production plan</legend><div class="plans" id="plans"></div></fieldset>
+  <p id="says" aria-live="polite"></p>
+  <div class="yard"><svg id="yard" role="img" aria-label="Stockyard at the end of each month. The same numbers are in the table below."></svg></div>
+  <div class="lower"><svg id="made" role="img" aria-label="Cars made and cars needed each month. The same numbers are in the table below."></svg></div>
+  <div class="key">
+    <span><svg class="k" viewBox="0 0 18 24"><rect width="18" height="24" rx="3" fill="var(--asphalt)"/><rect x="4" y="4" width="10" height="16" rx="2.8" fill="var(--car)"/></svg>2,000 cars in stock</span>
+    <span><svg class="k" viewBox="0 0 18 24"><rect width="18" height="24" rx="3" fill="var(--asphalt)"/><rect x="4.7" y="4.7" width="8.6" height="14.6" rx="2.8" fill="none" stroke="var(--late-yard)" stroke-width="1.5" stroke-dasharray="3 2"/></svg>2,000 cars owed</span>
+    <span><i style="width:14px;height:12px;background:var(--paint)"></i>Cars made in the month</span>
+    <span><i style="width:18px;height:3px;background:var(--ink);vertical-align:4px"></i>Cars needed in the month</span>
+  </div>
+  <p id="read"></p>
+  <details><summary>Show the monthly numbers</summary><div class="scroll"><table id="nums"></table></div></details>
+
+  <div class="two">
+    <div>
+      <h2>What each plan costs</h2>
+      <p class="note">Extra cost over the cheapest plan possible with perfect knowledge of the year's sales. ₹1 crore is 10 million rupees.</p>
+      <div id="bars"></div>
+      <p class="note" id="total"></p>
+    </div>
+    <div>
+      <h2>Change the assumptions</h2>
+      <div id="ctls"></div>
+      <div class="ctl"><label for="method">Forecast used in March 2024</label><select id="method"></select></div>
+      <button type="button" id="reset">Reset assumptions</button>
+    </div>
+  </div>
+
+  <section>
+    <h2>The lesson is in the updates</h2>
+    __LESSON__
+  </section>
+
+  <section>
+    <h2>No forecast won every year</h2>
+    <p>Average error when forecasting 12 months ahead. Each row's forecasts used only sales known before that year began.</p>
+    <div class="scroll"><table id="ftab"></table></div>
+    <p class="note">The planner starts with “same month last year”, because it was the most accurate on FY2023-24, the last full year known in March 2024. Holt-Winters did better in FY2024-25, but nobody could have known that then.</p>
+  </section>
+
+  <section class="facts">
+    <div><h2>How it was checked</h2><ul>
+      <li>The planner matches five answers from standard teaching examples.</li>
+      <li>Monthly sales add up to Maruti's published yearly totals.</li>
+      <li>With Maruti's real output, the model ends the year at __ENDSTOCK__ cars in stock. The published figure is 35,810.</li>
+      <li>The forecasts were tested to confirm they never use later sales.</li>
+    </ul></div>
+    <div><h2>What this does not show</h2><ul>
+      <li>It is not Maruti's real cost. We found no published costs for overtime, crew changes, holding stock or late cars, so those are assumptions.</li>
+      <li>“Sales” are cars sent to dealers, not cars bought by drivers.</li>
+      <li>Real factories also plan around holidays, new models and parts. Uneven output is not a sign of a mistake.</li>
+      <li>Cars bought from other makers are spread evenly over the year, because only yearly figures are published.</li>
+      <li>It covers one year. Another year could rank the plans differently.</li>
+    </ul></div>
+  </section>
+</main>
+<footer><p>By Kanishk Patel. Data: <a href="https://www.marutisuzuki.com/corporate/media/press-releases">Maruti Suzuki press releases</a> and its Annual Integrated Report 2024-25. An independent student project, not connected with Maruti Suzuki.</p></footer>
+</div>
+<script>
+const D=__DATA__;
+// ---------- solver: dense simplex, cars in thousands and money in crore ----------
+function simplex(c,rows){           // rows: [coefficients, "<" or "=", right-hand side]
+  const n=c.length,m=rows.length,slack=rows.filter(r=>r[1]=="<").length,N=n+slack+m,T=[],basis=[];let s=n;
+  rows.forEach(([a,k,b],i)=>{const r=new Float64Array(N+1),g=b<0?-1:1;for(const j in a)r[j]=g*a[j];r[N]=g*b;
+    if(k=="<"){r[s]=g;if(g>0)basis[i]=s;s++}
+    if(basis[i]==null){r[n+slack+i]=1;basis[i]=n+slack+i}T.push(r)});
+  const run=(cost,lim)=>{const z=new Float64Array(N+1);for(let j=0;j<=N;j++){z[j]=j<N?cost[j]||0:0;for(let i=0;i<m;i++)z[j]-=(cost[basis[i]]||0)*T[i][j]}
+    for(let it=0;it<5000;it++){let e=-1,v=-1e-9;for(let j=0;j<lim;j++){if(z[j]<v){e=j;if(it>1500)break;v=z[j]}}
+      if(e<0)return -z[N];let p=-1,q=1/0;for(let i=0;i<m;i++)if(T[i][e]>1e-9){const t=T[i][N]/T[i][e];if(t<q-1e-12||(t<q+1e-12&&basis[i]<basis[p])){q=t;p=i}}
+      if(p<0)throw Error("unbounded");const P=T[p],d=P[e];for(let j=0;j<=N;j++)P[j]/=d;
+      for(let i=0;i<m;i++)if(i!=p){const f=T[i][e];if(f)for(let j=0;j<=N;j++)T[i][j]-=f*P[j]}
+      const f=z[e];for(let j=0;j<=N;j++)z[j]-=f*P[j];basis[p]=e}
+    throw Error("no answer")};
+  const one=[];for(let j=n+slack;j<N;j++)one[j]=1;
+  if(run(one,N)>1e-6)throw Error("infeasible");
+  run(c,n+slack);const x=new Float64Array(n);basis.forEach((b,i)=>{if(b<n)x[b]=T[i][N]});return x}
+const I=D.inputs,DAYS=D.days,K=1000,CR=1e7,S0=I.stock0/K;
+const unit=a=>({pay:I.pay*K/CR,ot:2*I.labour*K/CR,ch:a.change*I.pay*K/CR,hold:I.car_value*a.holding/12*K/CR,late:I.car_value*a.late*K/CR,lab:I.labour*K/CR});
+function solve(need,crew,stock,end,days,p,extra,steady,closing){ // variables per month: crew, hired, laid off, made, stock, short, overtime
+  const T=need.length,v=(k,t)=>k*T+t,c=[],R=[];
+  [p.pay,p.ch,p.ch,0,p.hold,p.late,p.ot].forEach((k,i)=>{for(let t=0;t<T;t++)c[v(i,t)]=k});if(closing){c[v(4,T-1)]-=p.lab;c[v(5,T-1)]+=p.lab}else c[v(5,T-1)]=100*p.late;
+  for(let t=0;t<T;t++){const w={[v(0,t)]:1,[v(1,t)]:-1,[v(2,t)]:1},f={[v(3,t)]:1,[v(4,t)]:-1,[v(5,t)]:1};
+    if(t){w[v(0,t-1)]=-1;f[v(4,t-1)]=1;f[v(5,t-1)]=-1}
+    R.push([w,"=",t?0:crew],[f,"=",need[t]-(t?0:stock)+(t==T-1?end:0)],
+      [{[v(3,t)]:1,[v(0,t)]:-days[t],[v(6,t)]:-1},"<",0],[{[v(6,t)]:1,[v(0,t)]:-extra*days[t]},"<",0],[{[v(3,t)]:1},"<",I.capacity/12/K*days[t]]);
+    if(steady&&t)R.push([{[v(3,t)]:1/days[t],[v(3,0)]:-1/days[0]},"=",0],[{[v(0,t)]:1,[v(0,0)]:-1},"=",0])}
+  const x=simplex(c,R),g=k=>Array.from({length:T},(_,t)=>x[v(k,t)]);return{crew:g(0),hired:g(1),off:g(2),made:g(3),over:g(6)}}
+function make(kind,need,a,crew=I.crew0/K,stock=S0,days=DAYS){const p=unit(a);let extra=I.extra;if(kind=="Follow demand"){p.hold*=50;extra=0}
+  const gap=stock-a.safety/K;need=need.slice();if(gap<0)need[0]-=gap;
+  return solve(need,crew,Math.max(gap,0),Math.max(0,S0-a.safety/K),days,p,extra,kind=="Steady")}
+const sum=a=>a.reduce((x,y)=>x+y,0),known=x=>x.map(v=>(v+I.adj_known)/K);
+const realNeed=a=>D.sales.map(v=>(v*(1+a.surprise)+I.adj_real)/K);
+function outcome(q,need,a){const p=unit(a);let n=S0;const net=q.made.map((m,t)=>n+=m-need[t]);
+  return{...q,net,total:p.pay*sum(q.crew)+p.ot*sum(q.over)+p.ch*(sum(q.hired)+sum(q.off))+p.hold*sum(net.map(x=>Math.max(x,0)))+p.late*sum(net.map(x=>Math.max(-x,0)))-(net[11]-S0)*p.lab}}
+function replan(a,need){let crew=I.crew0/K,net=S0;const o={crew:[],hired:[],off:[],made:[],over:[]};
+  for(let t=0;t<12;t++){const f=D.rolling[a.method][t];const q=make("Mixed",known(f),a,crew,net,DAYS.slice(t));
+    for(const k in o)o[k].push(q[k][0]);crew=q.crew[0];net+=q.made[0]-need[t]}return o}
+function staff(a){const p={...unit(a),hold:1e3,late:1e3};return solve(D.output.map(v=>v/K),I.crew0/K,0,0,DAYS,p,1)}
+const PLANS=["Steady","Follow demand","Mixed","Mixed, redone monthly","Maruti's real output"],BEST="Perfect forecast";
+function all(a){const need=realNeed(a),f=known(D.rolling[a.method][0]),r={};
+  for(const k of PLANS.slice(0,3))r[k]=outcome(make(k,f,a),need,a);
+  r[PLANS[3]]=outcome(replan(a,need),need,a);r[PLANS[4]]=outcome({...staff(a),made:D.output.map(v=>v/K)},need,a);r[BEST]=outcome(solve(need,I.crew0/K,S0,0,DAYS,unit(a),1,false,true),need,a);return r}
+// ---------- page ----------
+const $=id=>document.getElementById(id),START={holding:.1,late:.02,change:1,safety:I.stock0,surprise:0,method:D.chosen};
+let A={...START},plan=PLANS[2],R,focus=null;
+const pc=v=>(+(v*100).toFixed(1))+"%",num=v=>Math.round(v).toLocaleString("en-IN"),cars=v=>num(Math.round(v*K/100)*100);
+const LABEL={"Steady":"Steady output","Follow demand":"Follow demand","Mixed":"Cheapest mix","Mixed, redone monthly":"Cheapest mix, redone monthly","Maruti's real output":"Maruti's real output"};
+const TEXT={"Steady":"The factory makes the same number of cars every month, with a shorter June for maintenance.","Follow demand":"The factory hires and lays off to match each month's forecast, keeping as little extra stock as it can.",
+"Mixed":"The model finds the cheapest mix of crew, overtime and stock for March's forecast, then keeps that plan all year.","Mixed, redone monthly":"The same method, but the plan is redone each month with the latest sales and the real stock.",
+"Maruti's real output":"This is what Maruti's plants really made, month by month."};
+const CT=[["holding","Yearly cost of holding a car, share of its value",.04,.2,.01,pc],["late","Cost of a late car each month, share of its value",.005,.06,.005,pc],
+["change","Cost of hiring or laying off, months of pay",0,4,.5,v=>v+(v==1?" month":" months")],["safety","Safety stock the plan aims to keep",0,50000,1000,v=>num(v)+" cars"],
+["surprise","Sales compared with what really happened",-.1,.1,.01,v=>v==0?"as it was":(v>0?"+":"−")+pc(Math.abs(v))]];
+$("plans").innerHTML=PLANS.map((p,i)=>`<label><input type="radio" name="plan" value="${i}" ${p==plan?"checked":""}><span>${LABEL[p]}</span></label>`).join("");
+$("plans").onchange=e=>{plan=PLANS[e.target.value];draw()};
+$("ctls").innerHTML=CT.map(c=>`<div class="ctl"><div><label for="${c[0]}">${c[1]}</label><output id="o_${c[0]}" for="${c[0]}"></output></div><input type="range" id="${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}"></div>`).join("");
+$("method").innerHTML=Object.keys(D.rolling).map(m=>`<option>${m}</option>`).join("");
+const sync=()=>{CT.forEach(c=>{$(c[0]).value=A[c[0]];$("o_"+c[0]).textContent=c[5](A[c[0]])});$("method").value=A.method};
+CT.forEach(c=>$(c[0]).oninput=e=>{A[c[0]]=+e.target.value;sync();clearTimeout(window.w);window.w=setTimeout(calc,30)});
+$("method").onchange=e=>{A.method=e.target.value;calc()};
+$("reset").onclick=()=>{A={...START};sync();calc()};
+function calc(){R=all(A);draw()}
+const FULL=D.months.map(m=>new Date(m+"-15").toLocaleString("en",{month:"long"}));
+const MON=D.months.map(m=>new Date(m+"-15").toLocaleString("en",{month:"short"}));
+function draw(){const r=R[plan],need=realNeed(A),extra=k=>R[k].total-R[BEST].total,low=Math.min(...r.net),wl=r.net.indexOf(low),hi=Math.max(...r.net);
+  const end=r.net[11];
+  $("says").textContent=TEXT[plan]+" "+(low<-.05?`By the end of ${FULL[wl]} it owes ${cars(-low)} cars.`:`It always has cars to send, with at most ${cars(hi)} in stock.`);
+  const W=Math.max(320,$("yard").parentNode.clientWidth),small=W<620,pad=small?4:16,bw=(W-2*pad)/12,cw=small?6:10,ch=small?10:16,gx=small?2:4,gy=4,per=Math.max(2,Math.floor((bw-(small?4:12))/(cw+gx)));
+  const cnt=Math.max(...Object.values(R).flatMap(q=>q.net.map(x=>Math.round(Math.abs(x)/2)))),rows=Math.max(5,Math.ceil(cnt/per)),H=rows*(ch+gy)+40;let s="";
+  r.net.forEach((x,t)=>{const x0=pad+t*bw,k=Math.round(Math.abs(x)/2),off=x0+(bw-per*(cw+gx)+gx)/2;
+    s+=`<line x1="${x0}" y1="28" x2="${x0}" y2="${H}" stroke="#fff" stroke-width="2" opacity=".75"/><text x="${x0+bw/2}" y="17" text-anchor="middle" fill="#fff" font-size="${small?12:15}" font-weight="600">${MON[t]}</text>`;
+    for(let i=0;i<k;i++){const cx=off+(i%per)*(cw+gx),cy=H-8-ch-Math.floor(i/per)*(ch+gy);
+      s+=x>=0?`<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="${cw*.28}" fill="var(--car)"/><rect x="${cx+cw*.17}" y="${cy+ch*.25}" width="${cw*.66}" height="${ch*.17}" rx="1" fill="var(--ink)" opacity=".7"/><rect x="${cx+cw*.2}" y="${cy+ch*.76}" width="${cw*.6}" height="${ch*.1}" rx="1" fill="var(--ink)" opacity=".5"/>`
+        :`<rect x="${cx+.7}" y="${cy+.7}" width="${cw-1.4}" height="${ch-1.4}" rx="${cw*.28}" fill="none" stroke="var(--late-yard)" stroke-width="1.5" stroke-dasharray="3 2"/>`}
+    if(focus==t)s+=`<rect x="${x0+1}" y="28" width="${bw-2}" height="${H-28}" fill="#fff" opacity=".13"/>`;
+    s+=`<rect data-t="${t}" x="${x0}" y="0" width="${bw}" height="${H}" fill="transparent"/>`});
+  s+=`<line x1="${W-pad}" y1="28" x2="${W-pad}" y2="${H}" stroke="#fff" stroke-width="2" opacity=".75"/>`;
+  $("yard").setAttribute("viewBox",`0 0 ${W} ${H}`);$("yard").innerHTML=s;
+  const h=small?150:170,top=Math.max(230,...need,...Object.values(R).flatMap(q=>q.made)),y=v=>h-(v/top)*(h-26);s="";
+  [100,200].forEach(v=>s+=`<line x1="${pad}" x2="${W-pad}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`);
+  r.made.forEach((m,t)=>{const x0=pad+t*bw,b=bw*.56;s+=`<rect x="${x0+(bw-b)/2}" y="${y(m)}" width="${b}" height="${h-y(m)}" rx="2" fill="var(--paint)" opacity="${focus==null||focus==t?1:.55}"/><line x1="${x0+bw*.1}" x2="${x0+bw*.9}" y1="${y(need[t])}" y2="${y(need[t])}" stroke="var(--slab)" stroke-width="6"/><line x1="${x0+bw*.1}" x2="${x0+bw*.9}" y1="${y(need[t])}" y2="${y(need[t])}" stroke="var(--ink)" stroke-width="3"/><rect data-t="${t}" x="${x0}" y="0" width="${bw}" height="${h}" fill="transparent"/>`});
+  [200].forEach(v=>s+=`<text x="${pad+2}" y="${y(v)-5}" font-size="13" fill="var(--ink)" stroke="var(--slab)" stroke-width="4" paint-order="stroke">${v},000</text>`.replace("200,000","2,00,000 cars"));
+  $("made").setAttribute("viewBox",`0 0 ${W} ${h}`);$("made").innerHTML=s;
+  const t=focus;$("read").textContent=t==null?"Point at or tap a month to see its numbers.":`${FULL[t]} ${D.months[t].slice(0,4)}: made ${cars(r.made[t])}, needed ${cars(need[t])}, and ended with ${cars(Math.abs(r.net[t]))} cars ${r.net[t]<0?"owed":"in stock"}.`;
+  $("nums").innerHTML="<tr><th>Month</th><th>Made</th><th>Needed</th><th>Stock (minus means owed)</th></tr>"+r.net.map((n,t)=>`<tr><td>${MON[t]} ${D.months[t].slice(0,4)}</td><td>${cars(r.made[t])}</td><td>${cars(need[t])}</td><td>${n<0?"−":""}${cars(Math.abs(n))}</td></tr>`).join("");
+  const mx=Math.max(1,...PLANS.map(extra));
+  $("bars").innerHTML=PLANS.map(k=>`<div class="bar${k==plan?" on":""}"><b>${LABEL[k]}<span>₹${num(Math.max(0,extra(k)))} crore</span></b><u style="width:${Math.max(0,extra(k))/mx*100}%"></u></div>`).join("");
+  $("total").textContent=`That cheapest plan itself costs ₹${num(R[BEST].total)} crore in this model, nearly all of it normal pay. “Maruti's real output” is priced with our assumptions, not Maruti's accounts.`}
+for(const id of["yard","made"]){const f=e=>{const t=e.target.dataset.t;if(t!=null&&+t!=focus){focus=+t;draw()}};$(id).addEventListener("pointermove",f);$(id).addEventListener("pointerdown",f);$(id).addEventListener("pointerleave",e=>{if(e.pointerType=="mouse"){focus=null;draw()}})}
+const yrs=Object.keys(D.errors),ms=Object.keys(D.errors[yrs[0]]);
+$("ftab").innerHTML="<tr><th>Year forecast</th>"+ms.map(m=>`<th>${m.replace(" (","<br>(").replace("last ","last<br>")}</th>`).join("")+"</tr>"+yrs.map(y=>{const b=Math.min(...ms.map(m=>D.errors[y][m]));return`<tr><td>${y}</td>`+ms.map(m=>`<td class="${D.errors[y][m]==b?"best":""}">${D.errors[y][m].toFixed(1)}%</td>`).join("")+"</tr>"}).join("");
+let lw=0;new ResizeObserver(()=>{const w=$("yard").parentNode.clientWidth;if(w!=lw){lw=w;if(R)draw()}}).observe($("yard").parentNode);
+sync();calc();
+</script>
+</body>
+</html>

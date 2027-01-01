@@ -1,0 +1,314 @@
+{
+ "products": 890,
+ "share of year-one sales value": 0.6062277439451105,
+ "classes": {
+  "A": {
+   "X": 8,
+   "Y": 252,
+   "Z": 299
+  },
+  "B": {
+   "X": 0,
+   "Y": 55,
+   "Z": 241
+  },
+  "C": {
+   "X": 0,
+   "Y": 6,
+   "Z": 29
+  }
+ },
+ "year two units / year one": 0.7064052061325656,
+ "rules": {
+  "Same weeks of cover": {
+   "0": {
+    "units served": 0.9145450573363547,
+    "sales value served": 0.8869916861520774,
+    "days short per product": 5.285393258426966,
+    "stock at cost": 456806.3093127685,
+    "orders": 1479
+   },
+   "1": {
+    "units served": 0.937927238302484,
+    "sales value served": 0.9158890126849716,
+    "days short per product": 3.940449438202247,
+    "stock at cost": 505343.8566995403,
+    "orders": 1518
+   },
+   "2": {
+    "units served": 0.953673853165815,
+    "sales value served": 0.9332922168630662,
+    "days short per product": 3.0146067415730338,
+    "stock at cost": 554940.4296592847,
+    "orders": 1548
+   },
+   "3": {
+    "units served": 0.9642467026776956,
+    "sales value served": 0.9468051536776384,
+    "days short per product": 2.344943820224719,
+    "stock at cost": 608089.4427985146,
+    "orders": 1566
+   },
+   "4": {
+    "units served": 0.9712774205708362,
+    "sales value served": 0.9570916760360987,
+    "days short per product": 1.9325842696629214,
+    "stock at cost": 659576.6376889767,
+    "orders": 1583
+   },
+   "5": {
+    "units served": 0.9765257210416068,
+    "sales value served": 0.9636292053612697,
+    "days short per product": 1.6202247191011236,
+    "stock at cost": 712392.6397660687,
+    "orders": 1592
+   },
+   "6": {
+    "units served": 0.9804876481599678,
+    "sales value served": 0.9700200675212794,
+    "days short per product": 1.3101123595505617,
+    "stock at cost": 765205.4124554911,
+    "orders": 1604
+   },
+   "8": {
+    "units served": 0.985517055263079,
+    "sales value served": 0.9783645078823097,
+    "days short per product": 1.0078651685393258,
+    "stock at cost": 870635.3448739212,
+    "orders": 1618
+   },
+   "10": {
+    "units served": 0.9888659952794424,
+    "sales value served": 0.9837725051254254,
+    "days short per product": 0.7595505617977528,
+    "stock at cost": 977392.2673585594,
+    "orders": 1627
+   }
+  },
+  "Textbook formula": {
+   "0.5": {
+    "units served": 0.9145450573363547,
+    "sales value served": 0.8869916861520774,
+    "days short per product": 5.285393258426966,
+    "stock at cost": 456806.3093127685,
+    "orders": 1479
+   },
+   "0.7": {
+    "units served": 0.9389364609525931,
+    "sales value served": 0.9178520689548959,
+    "days short per product": 3.7853932584269665,
+    "stock at cost": 513988.3289548412,
+    "orders": 1523
+   },
+   "0.8": {
+    "units served": 0.9489151713236837,
+    "sales value served": 0.93037827915868,
+    "days short per product": 3.201123595505618,
+    "stock at cost": 550034.328794081,
+    "orders": 1544
+   },
+   "0.9": {
+    "units served": 0.9623773276161184,
+    "sales value served": 0.945677473390264,
+    "days short per product": 2.438202247191011,
+    "stock at cost": 601341.1768481862,
+    "orders": 1564
+   },
+   "0.95": {
+    "units served": 0.9689248523219404,
+    "sales value served": 0.9547387808044696,
+    "days short per product": 2.056179775280899,
+    "stock at cost": 643124.8601110089,
+    "orders": 1580
+   },
+   "0.98": {
+    "units served": 0.9751776634525181,
+    "sales value served": 0.9626199999236791,
+    "days short per product": 1.702247191011236,
+    "stock at cost": 690238.1390692005,
+    "orders": 1596
+   },
+   "0.99": {
+    "units served": 0.9776214729681684,
+    "sales value served": 0.9662762859847329,
+    "days short per product": 1.5235955056179775,
+    "stock at cost": 721847.8908234941,
+    "orders": 1601
+   },
+   "0.995": {
+    "units served": 0.9798348233217818,
+    "sales value served": 0.9695219264729764,
+    "days short per product": 1.3528089887640449,
+    "stock at cost": 751217.0071535287,
+    "orders": 1604
+   },
+   "0.999": {
+    "units served": 0.9838665735691613,
+    "sales value served": 0.9757480781699123,
+    "days short per product": 1.0764044943820226,
+    "stock at cost": 812300.078783669,
+    "orders": 1618
+   }
+  },
+  "Year-one record": {
+   "0.5": {
+    "units served": 0.8967320205442777,
+    "sales value served": 0.8654562694900286,
+    "days short per product": 6.552808988764045,
+    "stock at cost": 425581.3670092481,
+    "orders": 1450
+   },
+   "0.7": {
+    "units served": 0.9263138956594003,
+    "sales value served": 0.9015110123805308,
+    "days short per product": 4.615730337078651,
+    "stock at cost": 475398.1920386035,
+    "orders": 1503
+   },
+   "0.8": {
+    "units served": 0.9420283833161275,
+    "sales value served": 0.9230810973833521,
+    "days short per product": 3.5033707865168537,
+    "stock at cost": 518323.241457972,
+    "orders": 1532
+   },
+   "0.9": {
+    "units served": 0.9662270236927439,
+    "sales value served": 0.9526232126938442,
+    "days short per product": 2.3134831460674157,
+    "stock at cost": 599377.3207824668,
+    "orders": 1569
+   },
+   "0.95": {
+    "units served": 0.9771327110650383,
+    "sales value served": 0.9661076561278367,
+    "days short per product": 1.6820224719101124,
+    "stock at cost": 699529.930933039,
+    "orders": 1595
+   },
+   "0.98": {
+    "units served": 0.9822730641216207,
+    "sales value served": 0.9740731751448016,
+    "days short per product": 1.3820224719101124,
+    "stock at cost": 761835.5438998473,
+    "orders": 1605
+   },
+   "1": {
+    "units served": 0.984993595976817,
+    "sales value served": 0.9776383301214118,
+    "days short per product": 1.2325842696629215,
+    "stock at cost": 806714.6744925994,
+    "orders": 1611
+   }
+  }
+ },
+ "tests": {
+  "delivery=2": {
+   "four weeks": {
+    "units served": 0.9823244676521866,
+    "sales value served": 0.974162431279326,
+    "days short per product": 1.047191011235955,
+    "stock at cost": 608881.7387334413,
+    "orders": 1622
+   },
+   "textbook 95%": {
+    "units served": 0.971946951556456,
+    "sales value served": 0.9597107098141543,
+    "days short per product": 1.5213483146067415,
+    "stock at cost": 536034.1704039741,
+    "orders": 1599
+   },
+   "textbook stock at the same service": 601231.8378513572
+  },
+  "delivery=8": {
+   "four weeks": {
+    "units served": 0.9552660775250913,
+    "sales value served": 0.938254889584479,
+    "days short per product": 3.296629213483146,
+    "stock at cost": 772632.2042408169,
+    "orders": 1534
+   },
+   "textbook 95%": {
+    "units served": 0.9620427763046858,
+    "sales value served": 0.9464302744155564,
+    "days short per product": 2.6707865168539326,
+    "stock at cost": 834662.0013083876,
+    "orders": 1552
+   },
+   "textbook stock at the same service": 782648.3416982834
+  },
+  "order_cost=5": {
+   "four weeks": {
+    "units served": 0.9560088585417675,
+    "sales value served": 0.9385024175245223,
+    "days short per product": 3.041573033707865,
+    "stock at cost": 469428.50184302655,
+    "orders": 3417
+   },
+   "textbook 95%": {
+    "units served": 0.9511833521099008,
+    "sales value served": 0.9347536290175646,
+    "days short per product": 3.2786516853932586,
+    "stock at cost": 453063.90798427165,
+    "orders": 3408
+   },
+   "textbook stock at the same service": 468588.15704048006
+  },
+  "order_cost=50": {
+   "four weeks": {
+    "units served": 0.978050692448393,
+    "sales value served": 0.9672274539859598,
+    "days short per product": 1.3898876404494382,
+    "stock at cost": 902203.3441229892,
+    "orders": 868
+   },
+   "textbook 95%": {
+    "units served": 0.9753931299181399,
+    "sales value served": 0.9640683437551163,
+    "days short per product": 1.4853932584269662,
+    "stock at cost": 885546.3107472623,
+    "orders": 864
+   },
+   "textbook stock at the same service": 907042.5478029165
+  },
+  "holding=0.1": {
+   "four weeks": {
+    "units served": 0.975338727848291,
+    "sales value served": 0.9633280077132539,
+    "days short per product": 1.5224719101123596,
+    "stock at cost": 829182.9613847622,
+    "orders": 1020
+   },
+   "textbook 95%": {
+    "units served": 0.9726062018359628,
+    "sales value served": 0.9608672778279753,
+    "days short per product": 1.6146067415730336,
+    "stock at cost": 813041.4924850259,
+    "orders": 1017
+   },
+   "textbook stock at the same service": 831727.6922114975
+  },
+  "holding=0.3": {
+   "four weeks": {
+    "units served": 0.9650066182045604,
+    "sales value served": 0.9503250751935703,
+    "days short per product": 2.3696629213483145,
+    "stock at cost": 587846.963155647,
+    "orders": 1997
+   },
+   "textbook 95%": {
+    "units served": 0.9620063654705351,
+    "sales value served": 0.9478614034196583,
+    "days short per product": 2.4898876404494383,
+    "stock at cost": 571079.9896488821,
+    "orders": 1997
+   },
+   "textbook stock at the same service": 583648.3580767429
+  }
+ },
+ "stock for the service of 4 weeks of cover": {
+  "Same weeks of cover": 659576.6376889767,
+  "Textbook formula": 657190.2740692315,
+  "Year-one record": 632565.8071504527
+ }
+}
